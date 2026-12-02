@@ -12,11 +12,22 @@
 <link rel="stylesheet" href="ponte.css">
 <style>.hero h1{max-width:17ch}.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.offer-grid .cell:last-child{grid-column:1/-1}.tier h3{margin-bottom:18px}.tier .price{font-size:clamp(1.5rem,3vw,2.3rem)}.ledger b{font-size:clamp(1rem,2vw,1.4rem)}.scope{margin-top:24px;border-left:3px solid var(--copper);padding-left:20px}nav .brand{white-space:nowrap}@media(max-width:640px){.offer-grid{grid-template-columns:1fr}.hero h1{max-width:100%}}</style>
 <link rel="canonical" href="https://pontefromchina.com/">
+<link rel="stylesheet" href="enquiry.css">
+<script src="enquiry.js" defer></script>
+<link rel="stylesheet" href="experience.css">
+<script defer src="experience.js"></script>
+<link rel="stylesheet" href="services-redesign.css">
+<link rel="stylesheet" href="living-bridge.css">
+<link rel="stylesheet" href="living-bridge-full.css">
+<link rel="stylesheet" href="living-bridge-international.css">
+<script defer src="living-bridge-full.js"></script>
+<script defer src="services-redesign.js"></script>
 </head>
 <body>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
 <nav>
 <a class="brand" href="index.html">PONTE 桥</a>
-<div class="nav-links">
+<div class="nav-links"><a href="#ponte-offers">服务</a><a href="#explore-fairs">展会</a>
 <a href="#services">服务</a>
 <a href="#how">流程</a>
 <a href="#about">关于</a>
@@ -25,33 +36,10 @@
 <a class="nav-lang" href="index-en.html">EN</a>
 <a class="nav-lang" href="china-desk.html" lang="pt">PT</a>
 <a class="nav-cta" href="#contact">联系</a>
+<details class="mobile-explore"><summary>探索</summary><div><a href="#ponte-offers">服务</a><a href="#explore-fairs">展会</a><a href="#how">采购旅程</a></div></details>
 </nav>
-<header class="hero" id="top">
-<div class="container">
-<span class="eyebrow">PONTE 桥｜广州寻厂与验厂</span>
-<h1>找到工厂，<br>看清采购的每一步。</h1>
-<p class="hero-sub">从供应商搜寻、中文议价，到出货前的现场核查。Idris Boudart 常驻广州，以葡萄牙语、中文、英语和法语沟通，衔接买家需求与中国供应商。</p>
-<div class="hero-actions">
-<a class="btn" href="#contact">沟通采购需求</a>
-<a class="btn ghost" href="#services">了解服务</a>
-</div>
-<p class="hero-note">买家直接向工厂付款，PONTE 不经手货款。</p>
-<div class="ledger">
-<div>
-<b>2010 年来到中国</b>
-</div>
-<div>
-<b>现居广州</b>
-</div>
-<div>
-<b>葡 · 中 · 英 · 法</b>
-</div>
-<div>
-<b>目视与功能性核查</b>
-</div>
-</div>
-</div>
-</header>
+<header class="new-hero" id="top"><div class="hero-visual" aria-hidden="true"></div><video class="hero-video" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><div class="hero-video-shade" aria-hidden="true"></div><svg class="bridge-gesture" viewBox="0 0 1440 850" preserveAspectRatio="none" aria-hidden="true"><path class="bridge-line bridge-line-outer" d="M 420 850 C 730 850 805 115 1440 104"/><path class="bridge-line bridge-line-inner" d="M 500 850 C 805 850 860 205 1440 194"/></svg><button type="button" class="hero-video-toggle" hidden data-pause="暂停背景视频" data-play="播放背景视频">暂停背景视频</button><div class="container hero-inner"><span class="hero-kicker">中国 · 采购 · 全球连接</span><h1>从中国出发，<br>连接下一次机遇。</h1><p>寻找供应商，完善产品想法，向新市场展示您的业务。PONTE 立足广州，连接想法与行动。</p><div class="hero-actions"><a class="new-btn" href="#ponte-offers">了解服务</a><a class="new-btn outline" href="#contact">开始沟通</a></div></div><div class="hero-foot"><span>GUANGZHOU · CHINA</span><span>PORTUGUÊS / 中文 / ENGLISH / FRANÇAIS</span></div></header>
+<section class="paths-section" id="ponte-offers"><div class="container"><span class="section-overline">一座桥，更多可能。</span><div class="paths-heading"><h2>您希望实现什么？</h2><p>选择起点。工作开始前，我们共同确认服务范围。</p></div><div class="path-grid"><a class="path-card" href="#service-sourcing"><span class="path-index">01 / CHINA</span><h3>我希望从中国采购</h3><p>为需要本地支持、寻找供应商并完善产品想法的买家提供协助。</p><span class="path-cta">了解服务</span></a><a class="path-card path-light" href="#service-digital"><span class="path-index">02 / GLOBAL</span><h3>我希望拓展海外市场</h3><p>为希望更清晰地与国际买家沟通的中国制造商提供支持。</p><span class="path-cta">了解服务</span></a></div></div></section><section class="offers-section" id="ponte-services"><div class="container"><div class="offers-title"><span class="section-overline">PONTE / SERVICES</span><h2>每个阶段，都有实际支持。</h2></div><div class="offers-grid"><article class="offer-card" id="service-sourcing"><span class="offer-no">01</span><div><span class="offer-label">中国寻源</span><h3>寻找并对接供应商</h3><p>立足广州，提供供应商搜寻、中文沟通、工厂走访与订单跟进。</p></div></article><article class="offer-card"><span class="offer-no">02</span><div><span class="offer-label">产品与品牌支持</span><h3>让想法更清晰</h3><p>明确产品需求，与供应商讨论定制与包装，并在约定范围内协调设计。</p></div></article><article class="offer-card" id="service-digital"><span class="offer-no">03</span><div><span class="offer-label">数字展示</span><h3>清晰展示您的业务</h3><p>为买家和制造商提供多语言落地页、产品演示及宣传内容等服务。</p></div></article></div><div class="offers-bottom"><p>具体服务和交付内容以方案为准。目视与功能性核查不构成认证或法律意见。</p><a class="new-btn" href="#contact">沟通您的项目</a></div></div></section>
 <section class="section" id="services">
 <div class="container">
 <div class="sec-head">
@@ -85,11 +73,12 @@
 </div>
 <p class="scope">验厂范围是按约定清单进行的目视与功能性核查，不是实验室检测、法律意见或工厂/产品认证。目的市场的监管要求须由具备资质的专业机构确认。</p>
 <p style="margin-top:20px">
-<a class="btn ghost" href="china-desk.html#servicos">查看已公布价格与完整条件（葡语）</a>
+<a class="btn ghost" href="china-desk.html#servicos">查看完整服务详情（葡语）</a>
 </p>
 </div>
 </section>
-<section class="section alt" id="how">
+<section class="fair-section" id="explore-fairs"><div class="container"><div class="fair-heading"><div><span class="explore-kicker">走进中国展会</span><h2>合适的展会，更高效的沟通。</h2></div><p>展会让供应商与产品汇聚一处。PONTE 可协助筹备、现场沟通和后续跟进。</p></div><article class="fair-card"><figure class="fair-visual fair-tower"><img src="canton-tower-photo.jpg" alt="广州夜间灯光下的广州塔" loading="lazy"><figcaption>摄影：Shujianyang · CC0</figcaption></figure><div class="fair-copy"><span class="fair-tag">中国广州</span><h3>中国进出口商品交易会（广交会）</h3><p>按展期了解展会，从参展商研究到中文沟通及供应商跟进，获得采购支持。</p><details><summary>了解参展服务</summary><p>与 Idris 讨论参展商筛选、行程安排和会后跟进。服务详情请查看 China Desk 页面。</p></details><div class="fair-actions"><button class="fair-btn" type="button" data-enquiry-event="中国进出口商品交易会（广交会）">咨询展会服务</button><a href="https://www.cantonfair.org.cn/" target="_blank" rel="noopener noreferrer">访问主办方网站</a></div><p class="fair-warning">安排行程前，请向主办方确认展会计划与日期。</p></div></article></div></section>
+<section class="section alt journey-section" id="how">
 <div class="container">
 <div class="sec-head">
 <span class="sec-num">02</span>
@@ -156,7 +145,7 @@
 </div>
 </div>
 </section>
-<section class="section">
+<section class="section audit-section">
 <div class="container">
 <h2 class="sec-title">专项服务：巴西市场进入审计</h2>
 <p class="lede">面向评估巴西市场的中国出口企业。保留 ¥2,500 审计、¥6,800/月持续支持，以及 ¥15,000 起的项目服务。</p>
@@ -165,8 +154,8 @@
 </section>
 <section class="section on-dark" id="contact">
 <div class="container">
-<h2 class="sec-title">告诉我，你想采购什么。</h2>
-<p class="lede">请提供产品、数量、目标价格、目的市场及交期。WhatsApp +33 7 66 31 21 30 · iboudart@yahoo.com。</p>
+<h2 class="sec-title">请告诉我您的项目需求。</h2>
+<p class="lede">无论您需要从中国采购，还是向海外展示您的业务，都可以联系我。WhatsApp +33 7 66 31 21 30 · iboudart@yahoo.com。</p>
 <div class="hero-actions">
 <a class="btn" href="https://wa.me/33766312130" target="_blank" rel="noopener">WhatsApp</a>
 <a class="btn ghost" href="mailto:iboudart@yahoo.com">iboudart@yahoo.com</a>

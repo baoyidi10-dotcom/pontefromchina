@@ -1,7 +1,7 @@
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const bar = document.querySelector('.reading-progress span');
-  const sections = document.querySelectorAll('#riscos, #servicos, #feira, #explore-fairs, #como, #contato');
+  const sections = document.querySelectorAll('#riscos, #servicos, #feira, #explore-fairs, #como, #contato, #services, #how, #about, #faq, #contact, .audit-section');
   if ('IntersectionObserver' in window && !reduced.matches) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('is-arriving'); observer.unobserve(entry.target); }
