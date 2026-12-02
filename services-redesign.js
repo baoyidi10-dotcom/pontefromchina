@@ -7,5 +7,5 @@
   video.addEventListener('error',()=>{video.classList.remove('ready');toggle.hidden=true;});
   toggle.addEventListener('click',()=>{if(video.paused){video.play().catch(()=>{});}else{video.pause();}});
   video.src='ponte-hero-guangzhou.mp4';
-  video.play().catch(()=>{video.classList.remove('ready');toggle.hidden=true;});
+  video.play().catch(()=>{video.classList.remove('ready');toggle.textContent=toggle.dataset.play;toggle.hidden=false;});
 })();
