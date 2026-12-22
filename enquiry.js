@@ -135,7 +135,7 @@
     body.replaceChildren(); title(t.review); const text = message();
     const summary = make('div', text, 'ponte-summary'); summary.tabIndex = 0;
     const wa = make('a', t.whatsapp, 'ponte-action'); wa.href = 'https://wa.me/33766312130?text=' + encodeURIComponent(text); wa.target = '_blank'; wa.rel = 'noopener noreferrer';
-    const mail = make('a', t.email, 'ponte-action secondary'); mail.href = 'mailto:iboudart@yahoo.com?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(text);
+    const mail = make('a', t.email, 'ponte-action secondary'); mail.href = 'mailto:baoyidi10@gmail.com?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(text);
     const status = make('p', '', 'ponte-status'); status.setAttribute('role', 'status');
     const copyButton = button(t.copy, async () => {
       try {await navigator.clipboard.writeText(text); status.textContent = t.copied;}
