@@ -10,7 +10,7 @@
       destination: 'Destination country', destinationHint: 'Where will the goods be used or sold?', timeline: 'Target delivery date or timeline', timelineHint: 'For example: September 2027, or flexible',
       budget: 'Target price or budget (optional)', budgetHint: 'Include the currency and whether it is per unit or total', notes: 'Other details (optional)', notesHint: 'Materials, packaging or the support you need. Please omit sensitive documents.',
       next: 'Continue', back: 'Back', edit: 'Edit enquiry', restart: 'Start again', whatsapp: 'Open WhatsApp', email: 'Open email', copy: 'Copy enquiry', copied: 'Enquiry copied.', failed: 'Copy was unavailable. Select and copy the text above.',
-      sendNote: 'Opening WhatsApp or email prepares a draft. You review it and press Send yourself. PONTE has not received anything yet.',
+      sendNote: 'Copy your enquiry, then paste it into WhatsApp. Email opens a draft containing your enquiry. Avoid sharing confidential information. PONTE receives your message only when you send it.',
       hello: 'Hello Idris, I would like help sourcing from China.', subject: 'PONTE sourcing enquiry', unspecified: 'Not specified', priceLink: 'Service details (Portuguese)',
       faqTitle: 'Before we start', faqs: [
         ['Do you only work with Brazil?', 'No. Sourcing is the main offer, for buyers serving different destination markets. Requirements depend on the agreed destination.'],
@@ -28,7 +28,7 @@
       destination: 'País de destino', destinationHint: 'Onde os produtos serão usados ou vendidos?', timeline: 'Data ou prazo de entrega desejado', timelineHint: 'Exemplo: setembro de 2027, ou flexível',
       budget: 'Preço-alvo ou orçamento (opcional)', budgetHint: 'Inclua a moeda e indique se é por unidade ou total', notes: 'Outras informações (opcional)', notesHint: 'Materiais, embalagem ou apoio necessário. Não inclua documentos sensíveis.',
       next: 'Continuar', back: 'Voltar', edit: 'Editar pedido', restart: 'Recomeçar', whatsapp: 'Abrir WhatsApp', email: 'Abrir e-mail', copy: 'Copiar pedido', copied: 'Pedido copiado.', failed: 'Não foi possível copiar. Selecione e copie o texto acima.',
-      sendNote: 'Ao abrir o WhatsApp ou e-mail, você prepara um rascunho. Revise e toque em Enviar. A PONTE ainda não recebeu nenhuma informação.',
+      sendNote: 'Copie seu pedido e cole no WhatsApp. O e-mail abre um rascunho com seu pedido. Evite compartilhar informações confidenciais. A PONTE recebe sua mensagem quando você a envia.',
       hello: 'Olá, Idris. Gostaria de ajuda para buscar fornecedores na China.', subject: 'Pedido de sourcing PONTE', unspecified: 'Não informado', priceLink: 'Detalhes dos serviços',
       faqTitle: 'Antes de começar', faqs: [
         ['Vocês trabalham apenas com o Brasil?', 'Não. O sourcing é a principal oferta, para compradores que atendem diferentes mercados. Os requisitos dependem do destino acordado.'],
@@ -46,7 +46,7 @@
       destination: '目的地国家', destinationHint: '产品将在哪个国家使用或销售？', timeline: '期望交货日期或时间安排', timelineHint: '例如：2027 年 9 月，或时间灵活',
       budget: '目标价格或预算（选填）', budgetHint: '请注明币种，以及是单价还是总预算', notes: '其他信息（选填）', notesHint: '材质、包装或需要的服务。请勿填写敏感文件内容。',
       next: '继续', back: '返回', edit: '修改需求', restart: '重新填写', whatsapp: '打开 WhatsApp', email: '打开邮件', copy: '复制需求', copied: '需求已复制。', failed: '无法自动复制，请选中上方文字手动复制。',
-      sendNote: '打开 WhatsApp 或邮件仅生成草稿。请您检查后自行点击发送。目前 PONTE 尚未收到任何信息。',
+      sendNote: '请先复制需求，再粘贴到 WhatsApp。邮件会打开包含您需求的草稿。请避免分享保密信息。发送后 PONTE 才会收到您的消息。',
       hello: 'Idris 您好，我想咨询从中国采购的服务。', subject: 'PONTE 采购咨询', unspecified: '未填写', priceLink: '查看服务详情（葡萄牙语）',
       faqTitle: '开始前了解一下', faqs: [
         ['只服务巴西市场吗？', '不是。采购是主要服务，面向不同目的地市场的买家。具体要求以双方约定的目的地为准。'],
@@ -131,10 +131,16 @@
     const eventLabel = {en: 'Exhibition', pt: 'Feira', zh: '展会'}[language] || 'Exhibition';
     return t.hello + '\n\n' + (eventContext ? eventLabel + ': ' + eventContext + '\n' : '') + Object.keys(answers).filter(key => answers[key]).map(key => `${t[key]}: ${answers[key]}`).join('\n') + '\n\nhttps://pontefromchina.com/';
   }
+  function reset() {
+    Object.keys(answers).forEach(key => answers[key] = '');
+    eventContext = '';
+    suggestedProduct = '';
+    body.replaceChildren();
+  }
   function review() {
     body.replaceChildren(); title(t.review); const text = message();
     const summary = make('div', text, 'ponte-summary'); summary.tabIndex = 0;
-    const wa = make('a', t.whatsapp, 'ponte-action'); wa.href = 'https://wa.me/33766312130?text=' + encodeURIComponent(text); wa.target = '_blank'; wa.rel = 'noopener noreferrer';
+    const wa = make('a', t.whatsapp, 'ponte-action'); wa.href = 'https://wa.me/33766312130'; wa.target = '_blank'; wa.rel = 'noopener noreferrer';
     const mail = make('a', t.email, 'ponte-action secondary'); mail.href = 'mailto:baoyidi10@gmail.com?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(text);
     const status = make('p', '', 'ponte-status'); status.setAttribute('role', 'status');
     const copyButton = button(t.copy, async () => {
@@ -142,7 +148,7 @@
       catch {status.textContent = t.failed; const range = document.createRange(); range.selectNodeContents(summary); const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range); summary.focus();}
     }, true);
     body.append(summary, make('p', t.sendNote, 'ponte-intro'), actions(wa, mail, copyButton), status,
-      actions(button(t.edit, () => form(0), true), button(t.restart, () => {Object.keys(answers).forEach(key => answers[key] = ''); eventContext = ''; suggestedProduct = ''; start();}, true)));
+      actions(button(t.edit, () => form(0), true), button(t.restart, () => {reset(); start();}, true)));
     focusTitle();
   }
   document.addEventListener('ponte:enquiry', event => {
@@ -158,5 +164,5 @@
   });
   launcher.addEventListener('click', () => {dialog.showModal(); launcher.hidden = true; start();});
   close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {launcher.hidden = false; launcher.focus();});
+  dialog.addEventListener('close', () => {reset(); launcher.hidden = false; launcher.focus();});
 })();
