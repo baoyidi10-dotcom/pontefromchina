@@ -109,7 +109,7 @@
    brazil:t('Plan *a call.*','Vamos *conversar?*','预约*沟通。*')
  };
  const multi=['product','notes','support','check','question','target','material'];
- const pages={en:'brazil-audit-en.html',pt:'brazil-audit-pt.html',zh:'brazil-audit.html'};
+ const pages={en:'brazil-audit-en.html',pt:'brazil-audit-pt.html',zh:'brazil-audit-zh.html'};
  const make=(tag,text='',cls='')=>{
    const el=document.createElement(tag);
    if(text)el.textContent=text;

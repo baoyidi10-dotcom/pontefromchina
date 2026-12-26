@@ -1,36 +1,56 @@
 <!doctype html>
-<html lang="zh-CN" data-page="brazil" data-lang="zh">
+<html lang="en" data-page="brazil" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vw3AuuSd626VC/+Po1DSByvQAEvxE/NECQNVTZ+ZI50='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<script>
+// Only the two language-neutral pages run this. Explicit language links always win.
+(() => {
+  const primary = navigator.language || (navigator.languages && navigator.languages[0]) || '';
+  const language = primary.toLowerCase().split(/[-_]/, 1)[0];
+  if (language !== 'pt' && language !== 'zh') return;
+
+  const home = document.documentElement.dataset.page === 'site';
+  const portuguese = language === 'pt';
+  const page = home
+    ? (portuguese ? 'china-desk.html' : 'index-zh.html')
+    : (portuguese ? 'brazil-audit-pt.html' : 'brazil-audit-zh.html');
+  let section = location.hash;
+  if (home && portuguese) {
+    const anchors = {'#services': '#servicos', '#how': '#como', '#contact': '#contato'};
+    section = anchors[section] || section;
+  }
+  location.replace(page + location.search + section);
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b2027">
 <meta name="robots" content="index, follow">
-<title>巴西市场进入评估｜PONTE 桥</title>
-<meta name="description" content="为计划进入巴西的中国企业分析竞争格局、定价、葡语资料、销售渠道和待确认的合规事项，提供有依据的市场进入建议。">
+<title>Brazil market entry audit for Chinese exporters | PONTE</title>
+<meta name="description" content="Check Brazilian competitors, local pricing, Portuguese messaging, sales channels and regulatory questions before entering Brazil. A focused audit with Idris Boudart.">
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="canonical" href="https://pontefromchina.com/brazil-audit.html">
+<link rel="canonical" href="https://pontefromchina.com/brazil-audit-en.html">
 <link rel="alternate" hreflang="en" href="https://pontefromchina.com/brazil-audit-en.html">
 <link rel="alternate" hreflang="pt-BR" href="https://pontefromchina.com/brazil-audit-pt.html">
-<link rel="alternate" hreflang="zh-CN" href="https://pontefromchina.com/brazil-audit.html">
+<link rel="alternate" hreflang="zh-CN" href="https://pontefromchina.com/brazil-audit-zh.html">
 <link rel="alternate" hreflang="x-default" href="https://pontefromchina.com/brazil-audit.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="巴西市场进入评估｜PONTE 桥">
-<meta property="og:description" content="为计划进入巴西的中国企业分析竞争格局、定价、葡语资料、销售渠道和待确认的合规事项，提供有依据的市场进入建议。">
-<meta property="og:url" content="https://pontefromchina.com/brazil-audit.html">
+<meta property="og:title" content="Brazil market entry audit for Chinese exporters | PONTE">
+<meta property="og:description" content="Check Brazilian competitors, local pricing, Portuguese messaging, sales channels and regulatory questions before entering Brazil. A focused audit with Idris Boudart.">
+<meta property="og:url" content="https://pontefromchina.com/brazil-audit-en.html">
 <meta property="og:image" content="https://pontefromchina.com/idris.jpg">
-<meta property="og:locale" content="zh_CN">
+<meta property="og:locale" content="en_US">
 <link rel="preload" as="image" href="assets/pinheiros-tall.webp" media="(max-aspect-ratio: 4/5)">
 <link rel="preload" as="image" href="assets/pinheiros.webp" media="(aspect-ratio > 4/5)">
 <link rel="stylesheet" href="type.css?v=ee6832165cb1">
-<link rel="stylesheet" href="river-type.css?v=88272d2ce5a7">
+
 <link rel="stylesheet" href="ponte.css?v=fe07cc73c0da">
 <link rel="stylesheet" href="experience.css?v=3f9d72550d02">
 <link rel="stylesheet" href="enquiry.css?v=79c3d8ab7d02">
 <script defer src="experience.js?v=c61be25dab09"></script>
 <script defer src="hours.js?v=8ec2af748112"></script>
-<script defer src="enquiry.js?v=6b9a1d0eb250"></script>
+<script defer src="enquiry.js?v=1dbbbe8523de"></script>
 <noscript><style>
 button,.switcher,.roll-end,.timecode,.planner input,.planner .check,.phase-list .fine,.proof-line button{display:none!important}
 .mast{background:var(--night);height:var(--header)}
@@ -46,27 +66,27 @@ mark{background:transparent;color:inherit}
 <filter id="original-logo" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
 <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1.28 0 0 0 -.108"/></filter>
 </defs></svg>
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="mast" id="mast">
-<a class="brand" href="index.html" aria-label="PONTE · 中国采购"><span aria-hidden="true" class="brand-mark"><img src="ponte-mark.png" width="1080" height="1920" alt=""></span></a>
-<nav class="primary-nav" aria-label="菜单"><a href="#pain">评估内容</a><a href="#how">服务流程</a><a href="#pricing">服务费用</a><a href="index.html">中国采购</a></nav>
+<a class="brand" href="index-en.html" aria-label="PONTE · China sourcing"><span aria-hidden="true" class="brand-mark"><img src="ponte-mark.png" width="1080" height="1920" alt=""></span></a>
+<nav class="primary-nav" aria-label="Menu"><a href="#pain">What we check</a><a href="#how">The audit</a><a href="#pricing">Fees</a><a href="index-en.html">China sourcing</a></nav>
 <div class="mast-tools">
-<details class="language"><summary aria-label="中文 · 语言 · 简体中文">中文<svg aria-hidden="true" class="icon ico-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4.5 8.5 7.5 7 7.5-7"/></svg></summary>
-<div class="languages"><a data-language="en" href="brazil-audit-en.html" lang="en" hreflang="en" >English</a><a data-language="pt" href="brazil-audit-pt.html" lang="pt-BR" hreflang="pt-BR" >Português</a><a data-language="zh" href="brazil-audit.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文<svg aria-hidden="true" class="icon ico-tick " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4 12 5 5L20 5"/></svg></a></div></details>
-<button type="button" class="button primary ponte-launcher" data-enquire="brazil" aria-haspopup="dialog" ><span>预约咨询</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
-<noscript><a class="button ponte-launcher primary" href="#contact">联系我<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a></noscript>
-<button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="navigator" aria-label="菜单" data-menu><svg aria-hidden="true" class="icon ico-menu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1.5 8h21m-21 8h21"/></svg></button>
+<details class="language"><summary aria-label="EN · Language · English">EN<svg aria-hidden="true" class="icon ico-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4.5 8.5 7.5 7 7.5-7"/></svg></summary>
+<div class="languages"><a data-language="en" href="brazil-audit-en.html" lang="en" hreflang="en" aria-current="page">English<svg aria-hidden="true" class="icon ico-tick " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4 12 5 5L20 5"/></svg></a><a data-language="pt" href="brazil-audit-pt.html" lang="pt-BR" hreflang="pt-BR" >Português</a><a data-language="zh" href="brazil-audit-zh.html" lang="zh-CN" hreflang="zh-CN" >简体中文</a></div></details>
+<button type="button" class="button primary ponte-launcher" data-enquire="brazil" aria-haspopup="dialog" ><span>Plan a call</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+<noscript><a class="button ponte-launcher primary" href="#contact">Contact<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a></noscript>
+<button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="navigator" aria-label="Menu" data-menu><svg aria-hidden="true" class="icon ico-menu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1.5 8h21m-21 8h21"/></svg></button>
 </div></header>
-<dialog id="navigator" class="overlay navigator" aria-label="菜单">
-<div class="menu-top"><a class="brand" href="index.html" aria-label="PONTE · 中国采购"><span aria-hidden="true" class="brand-mark"><img src="ponte-mark.png" width="1080" height="1920" alt=""></span></a><button class="round" data-close aria-label="关闭菜单"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
+<dialog id="navigator" class="overlay navigator" aria-label="Menu">
+<div class="menu-top"><a class="brand" href="index-en.html" aria-label="PONTE · China sourcing"><span aria-hidden="true" class="brand-mark"><img src="ponte-mark.png" width="1080" height="1920" alt=""></span></a><button class="round" data-close aria-label="Close menu"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
 <div class="menu-inner">
-<nav aria-label="菜单"><a href="#pain">评估内容<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><a href="#how">服务流程<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><a href="#about">关于我<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><a href="#pricing">服务费用<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><a href="#faq">常见问题<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><a href="index.html">中国采购<svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
-<a href="#contact">联系方式<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a></nav>
-<div class="languages" role="group" aria-label="语言"><a data-language="en" href="brazil-audit-en.html" lang="en" hreflang="en" >English</a><a data-language="pt" href="brazil-audit-pt.html" lang="pt-BR" hreflang="pt-BR" >Português</a><a data-language="zh" href="brazil-audit.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文<svg aria-hidden="true" class="icon ico-tick " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4 12 5 5L20 5"/></svg></a></div>
-<div class="menu-foot"><button type="button" class="button primary" data-enquire="brazil" aria-haspopup="dialog" ><span>预约咨询</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button><button class="line-link" type="button" data-talk aria-haspopup="dialog"><span>联系 Idris</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button></div>
+<nav aria-label="Menu"><a href="#pain">What we check<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><a href="#how">The audit<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><a href="#about">Meet Idris<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><a href="#pricing">Fees<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><a href="#faq">Questions<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><a href="index-en.html">China sourcing<svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+<a href="#contact">Contact<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a></nav>
+<div class="languages" role="group" aria-label="Language"><a data-language="en" href="brazil-audit-en.html" lang="en" hreflang="en" aria-current="page">English<svg aria-hidden="true" class="icon ico-tick " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4 12 5 5L20 5"/></svg></a><a data-language="pt" href="brazil-audit-pt.html" lang="pt-BR" hreflang="pt-BR" >Português</a><a data-language="zh" href="brazil-audit-zh.html" lang="zh-CN" hreflang="zh-CN" >简体中文</a></div>
+<div class="menu-foot"><button type="button" class="button primary" data-enquire="brazil" aria-haspopup="dialog" ><span>Plan a call</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button><button class="line-link" type="button" data-talk aria-haspopup="dialog"><span>Talk to Idris</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button></div>
 <div class="menu-horizon">
-<button type="button" data-clock aria-haspopup="dialog" title="换算时差">
-圣保罗
+<button type="button" data-clock aria-haspopup="dialog" title="Compare time zones">
+São Paulo
 <span><time data-zone="America/Sao_Paulo">BRT</time><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
 </button>
 <svg viewBox="0 0 720 318" aria-hidden="true" focusable="false"><use href="#river-drawing" width="720" height="318"/></svg>
@@ -81,44 +101,44 @@ mark{background:transparent;color:inherit}
   </div>
 </div>
 <div class="hero-copy">
-<h1 id="title">进入巴西<br><em>先看市场<span>。</span></em></h1>
-<p>准备把产品卖到巴西？我会帮你对比当地售价和销售渠道，检查葡语资料，梳理上市前需要确认的问题。</p>
-<div class="actions"><a class="button chalk" href="#pricing" ><span>查看费用</span><svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><button class="line-link" type="button" data-talk aria-haspopup="dialog"><span>联系 Idris</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button><noscript><a class="line-link" href="#contact" ><span>联系 Idris</span><svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a></noscript></div>
+<h1 id="title">Brazil,<br><em>in focus<span>.</span></em></h1>
+<p>Taking your product from China to Brazil? I’ll compare local prices and sales channels and flag what to check before launch.</p>
+<div class="actions"><a class="button chalk" href="#pricing" ><span>See fees</span><svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a><button class="line-link" type="button" data-talk aria-haspopup="dialog"><span>Talk to Idris</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button><noscript><a class="line-link" href="#contact" ><span>Talk to Idris</span><svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a></noscript></div>
 </div>
-<a class="pin" href="#pain" aria-label="了解评估内容" >
+<a class="pin" href="#pain" aria-label="Inside the audit" >
 <span class="pin-wire"></span>
 <span class="pin-patch"><img width="340" height="222" loading="eager" decoding="async" class="" src="assets/badge-br.webp" alt=""><span class="pin-tip"><svg aria-hidden="true" class="icon ico-plus " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v18M3 12h18"/></svg></span></span>
 </a>
 <div class="film-dock">
 <div class="film-tools">
-<button class="round film-play" type="button" aria-label="播放影片" data-play="播放影片" data-pause="暂停影片" data-again="重新播放" aria-controls="film" hidden><svg aria-hidden="true" class="icon ico-play " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path fill="currentColor" stroke="none" d="M6 3.7 20 12 6 20.3Z"/></svg><svg aria-hidden="true" class="icon ico-pause " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path stroke-width="2.6" d="M8 4v16M16 4v16"/></svg><svg aria-hidden="true" class="icon ico-redo " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 10a9 9 0 1 1 1.4 7M3 3v7h7"/></svg></button>
-<span>圣保罗斜拉桥</span><span class="timecode" aria-hidden="true"></span>
-<span class="film-error" aria-live="polite" data-error="影片暂不可用"></span>
+<button class="round film-play" type="button" aria-label="Play film" data-play="Play film" data-pause="Pause film" data-again="Replay film" aria-controls="film" hidden><svg aria-hidden="true" class="icon ico-play " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path fill="currentColor" stroke="none" d="M6 3.7 20 12 6 20.3Z"/></svg><svg aria-hidden="true" class="icon ico-pause " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path stroke-width="2.6" d="M8 4v16M16 4v16"/></svg><svg aria-hidden="true" class="icon ico-redo " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 10a9 9 0 1 1 1.4 7M3 3v7h7"/></svg></button>
+<span>Ponte Estaiada</span><span class="timecode" aria-hidden="true"></span>
+<span class="film-error" aria-live="polite" data-error="Film unavailable"></span>
 </div>
-<a class="follow" href="#pain" >了解评估内容<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a>
-<button type="button" class="local-time" data-clock aria-haspopup="dialog" title="换算时差"><i></i>圣保罗 <time data-zone="America/Sao_Paulo">BRT</time></button>
+<a class="follow" href="#pain" >Inside the audit<svg aria-hidden="true" class="icon ico-south " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v20m-7.5-7.5L12 22l7.5-7.5"/></svg></a>
+<button type="button" class="local-time" data-clock aria-haspopup="dialog" title="Compare time zones"><i></i>São Paulo <time data-zone="America/Sao_Paulo">BRT</time></button>
 </div></section></div>
  <section class="reading inset" id="pain" aria-labelledby="reading-label">
- <h2 id="reading-label">像买家一样<br><em>看商品页。</em></h2>
+ <h2 id="reading-label">Read it like<br><em>a buyer.</em></h2>
  <div class="reading-desk">
  <figure class="proof">
  <div class="proof-paper">
- <div class="proof-meta"><span>商品页示例</span><span lang="pt-BR">Brasil</span></div>
- <img width="1080" height="705" loading="lazy" decoding="async" class="" src="assets/estaiada.webp" alt="绣有圣保罗斜拉桥的布章示意图">
+ <div class="proof-meta"><span>Illustrative listing</span><span lang="pt-BR">Brasil</span></div>
+ <img width="1080" height="705" loading="lazy" decoding="async" class="" src="assets/estaiada.webp" alt="Illustration of a patch with São Paulo’s Ponte Estaiada">
  <div class="proof-line" lang="pt-BR"><noscript><a href="#listing-0">Patch bordado <mark>termocolante</mark></a><a href="#listing-1">Kit com <mark>6 unidades</mark></a><a href="#listing-2">Composição <mark>100% algodão</mark></a></noscript><button type="button" aria-controls="listing-0" aria-expanded="true" class="marked"><span>Patch bordado <mark>termocolante</mark></span><svg aria-hidden="true" class="icon ico-east " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 12h18M13 4.5l7.5 7.5-7.5 7.5"/></svg></button><button type="button" aria-controls="listing-1" aria-expanded="false" ><span>Kit com <mark>6 unidades</mark></span><svg aria-hidden="true" class="icon ico-east " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 12h18M13 4.5l7.5 7.5-7.5 7.5"/></svg></button><button type="button" aria-controls="listing-2" aria-expanded="false" ><span>Composição <mark>100% algodão</mark></span><svg aria-hidden="true" class="icon ico-east " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 12h18M13 4.5l7.5 7.5-7.5 7.5"/></svg></button></div>
  </div>
  </figure>
  <div class="read-notes">
- <p class="start-note">以一枚刺绣布章为例。在巴西发布这则葡语商品信息前，我会先核对三处细节。</p>
- <div class="read-list"><details class="read-choice" data-slice="0" id="listing-0" open><summary>葡语表述<span class="expand" aria-hidden="true"></span></summary>
- <div class="response-body"><h3>真的可以熨烫粘贴吗？</h3><p>巴西买家看到 “termocolante”，会理解为背面带热熔胶。如果只能缝制，我会把标题改为 “patch bordado para costurar”，并请你提供背面照片。</p></div></details><details class="read-choice" data-slice="1" id="listing-1" ><summary>价格与渠道<span class="expand" aria-hidden="true"></span></summary>
- <div class="response-body"><h3>标的是单价还是套装价？</h3><p>Mercado Livre 上的六件套不能直接跟经销商的单件报价比较。我会统一计价单位，单列运费和费用，再结合订单量分析适合的渠道。</p></div></details><details class="read-choice" data-slice="2" id="listing-2" ><summary>核对依据<span class="expand" aria-hidden="true"></span></summary>
- <div class="response-body"><h3>哪一部分是纯棉？</h3><p>写“纯棉”前，我会先请你分别提供底布、绣线和背衬的成分。针对具体产品，我还会列出需要请当地专业人士核实的归类、标签和进口问题。</p></div></details></div>
- <button type="button" class="button line-link is-link" data-enquire="brazil" aria-haspopup="dialog" ><span>咨询我的产品</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+ <p class="start-note">Take a single patch. Here are three details I’d question before publishing this Portuguese listing.</p>
+ <div class="read-list"><details class="read-choice" data-slice="0" id="listing-0" open><summary>Portuguese wording<span class="expand" aria-hidden="true"></span></summary>
+ <div class="response-body"><h3>Can you iron it on?</h3><p>“Termocolante” tells a Brazilian buyer the patch has a heat-activated backing. If the sample must be sewn on, I’d change the listing to “patch bordado para costurar” and ask for a photo of the back.</p></div></details><details class="read-choice" data-slice="1" id="listing-1" ><summary>Price & channel<span class="expand" aria-hidden="true"></span></summary>
+ <div class="response-body"><h3>Is the price for one or six?</h3><p>A set of six on Mercado Livre and a distributor’s price per piece need the same unit of comparison. I’d separate freight and fees, then check which sales channel suits the order size.</p></div></details><details class="read-choice" data-slice="2" id="listing-2" ><summary>What needs evidence<span class="expand" aria-hidden="true"></span></summary>
+ <div class="response-body"><h3>Which part is cotton?</h3><p>I’d ask for a material breakdown of the base, thread and backing before using a cotton claim. For each product I also list the classification, labelling and import questions to confirm with a local specialist.</p></div></details></div>
+ <button type="button" class="button line-link is-link" data-enquire="brazil" aria-haspopup="dialog" ><span>Ask about my product</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
  </div></div></section>
  <section class="process audit-process inset" id="how">
- <div class="process-lead"><h2>五天，<br><em>一份报告。</em></h2><p>这项服务面向考虑在巴西销售的中国企业。请准备好产品资料、当前价格和一个具体问题。</p>
- <button type="button" class="button line-link is-link" data-enquire="brazil" aria-haspopup="dialog" ><span>预约免费沟通</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button><svg aria-hidden="true" focusable="false" class="plate-art" id="river-drawing" viewBox="0 0 720 318" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.35" xmlns="http://www.w3.org/2000/svg">
+ <div class="process-lead"><h2>Five days,<br><em>one report.</em></h2><p>The audit is for Chinese companies deciding how to sell in Brazil. Bring the product, your current price and one real question.</p>
+ <button type="button" class="button line-link is-link" data-enquire="brazil" aria-haspopup="dialog" ><span>Plan a free call</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button><svg aria-hidden="true" focusable="false" class="plate-art" id="river-drawing" viewBox="0 0 720 318" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.35" xmlns="http://www.w3.org/2000/svg">
  <g class="sun" transform="translate(507 92)"><circle r="34" fill="var(--tangerine)" stroke="none"/>
  <path d="M-42 0h-52m9 6h75m13 0h39m7-5h27" stroke="var(--ink)" stroke-width="4"/>
  <path d="M-15 6h-72m146 8h90M30 -12h26m-77-10h-121m-13 0h-25m186 23h104"/></g>
@@ -135,56 +155,56 @@ mark{background:transparent;color:inherit}
  <path opacity=".6" d="M5 254h706M0 265h124m8 0h81m22 0h124m26 0h185m24 0h45m22 0h35"/><path stroke-opacity="0.51" d="M0 275h28M69 275h28M138 275h28M207 275h28M276 275h28M345 275h28M414 275h28M483 275h28M552 275h28M621 275h28M690 275h28"/><path stroke-opacity="0.446" d="M13 284h36M82 284h51M151 284h19M220 284h34M289 284h49M358 284h17M427 284h32M496 284h47M565 284h15M634 284h30M10 284h45"/><path stroke-opacity="0.382" d="M26 293h44M95 293h27M164 293h10M233 293h40M302 293h23M371 293h53M440 293h36M509 293h19M578 293h49M647 293h32M23 293h15"/><path stroke-opacity="0.318" d="M39 302h52M108 302h50M177 302h48M246 302h46M315 302h44M384 302h42M453 302h40M522 302h38M591 302h36M660 302h34M36 302h32"/><path stroke-opacity="0.254" d="M52 311h13M121 311h26M190 311h39M259 311h52M328 311h18M397 311h31M466 311h44M535 311h10M604 311h23M673 311h36M49 311h49"/>
  <path class="draw-route" d="M1 215Q277 199 349 210T719 214" pathLength="1" stroke="var(--tangerine)" stroke-width="4.3"/>
  </svg></div>
- <ol class="steps"><li><span class="count" aria-hidden="true">01</span><div><h3>梳理需求</h3><p>用 30 分钟了解产品、销售现状、目标客户和你正在考虑的决定。</p></div></li><li><span class="count" aria-hidden="true">02</span><div><h3>市场调研</h3><p>用 3 天时间借助 AI 收集线索。我亲自核对资料来源、对比当地报价并审阅葡语材料。</p></div></li><li><span class="count" aria-hidden="true">03</span><div><h3>交付报告</h3><p>沟通后 5 天内交付 PDF，注明结论依据，分析竞品、价格、待核实的监管要求以及电商、经销商或企业直销等渠道。</p></div></li><li><span class="count" aria-hidden="true">04</span><div><h3>解读与下一步</h3><p>另约 30 分钟一起看报告，讨论团队在接下来 14 天内可以采取的 3 项行动。</p></div></li></ol></section>
+ <ol class="steps"><li><span class="count" aria-hidden="true">01</span><div><h3>Briefing</h3><p>We spend 30 minutes on your product, current sales, buyer and the decision you need to make.</p></div></li><li><span class="count" aria-hidden="true">02</span><div><h3>Research</h3><p>Over three days I use AI to help find sources, then check them myself. I compare offers in Brazil and review your Portuguese materials.</p></div></li><li><span class="count" aria-hidden="true">03</span><div><h3>A sourced report</h3><p>Within five days of the briefing, you get a PDF covering competitors, pricing, questions about regulation and a route to market through marketplaces, distributors or direct B2B sales.</p></div></li><li><span class="count" aria-hidden="true">04</span><div><h3>A review call</h3><p>We take another 30 minutes to go through the report and three actions your team can take in the next 14 days.</p></div></li></ol></section>
  <section id="about" class="bio inset" aria-labelledby="about-title">
 <figure class="portrait">
 <div class="face"><img src="idris.jpg" alt="Idris Boudart" width="600" height="800" loading="lazy" decoding="async"></div>
-<figcaption><span>Idris Boudart</span> <span>中国广州</span></figcaption>
+<figcaption><span>Idris Boudart</span> <span>Guangzhou, China</span></figcaption>
 </figure>
 <div class="bio-copy">
-<h2 id="about-title">用中文沟通，<br><em>用葡语调研。</em></h2>
-<p class="standfirst">你可以直接用中文跟我讨论产品。我用葡萄牙语查阅巴西当地资料，并解释每条建议的依据。</p>
-<p>我来自葡萄牙，2010 年来到中国，曾在哈尔滨学习汉语言文化，现在定居广州。工作中使用葡萄牙语、中文、英语和法语。</p>
-<div class="bio-actions"><button class="line-link" type="button" data-talk aria-haspopup="dialog"><span>直接联系我</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button><button type="button" class="line-link " data-clock aria-haspopup="dialog">换算时差<svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button></div>
+<h2 id="about-title">Two languages,<br><em>one conversation.</em></h2>
+<p class="standfirst">I work with your team in Mandarin and read the market in Portuguese. You can ask me directly how I reached each conclusion.</p>
+<p>I’m Portuguese. I came to China in 2010, studied Chinese language and culture in Harbin and now live in Guangzhou. I work in Portuguese, Mandarin, English and French.</p>
+<div class="bio-actions"><button class="line-link" type="button" data-talk aria-haspopup="dialog"><span>Talk to me directly</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button><button type="button" class="line-link " data-clock aria-haspopup="dialog">Compare time zones<svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button></div>
 </div></section>
  <section class="fees inset" id="pricing">
- <h2>服务与<em>费用。</em></h2>
- <p>三项服务均可单独委托，以下为人民币报价。</p>
+ <h2>Scope <em>& fees.</em></h2>
+ <p>Each engagement stands alone. All prices are in Chinese yuan.</p>
  <div class="tariffs">
  <article class="tariff">
- <h3>市场进入评估</h3>
- <p>一份 PDF，涵盖竞品、定价、葡语资料、合规问题和销售渠道。附上未来 14 天内可执行的 3 项建议，并安排 30 分钟的解读。</p>
- <div><strong>¥2,500</strong><span>单次 · 5 天</span></div>
- <button type="button" class="button line-link is-link" data-enquire="brazil" aria-haspopup="dialog" data-pack="audit"><span>咨询市场评估</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+ <h3>Market entry audit</h3>
+ <p>A PDF on your competitors, pricing, Portuguese materials, regulatory questions and sales channels. Includes three actions for the next 14 days and a 30-minute review.</p>
+ <div><strong>¥2,500</strong><span>One-off · 5 days</span></div>
+ <button type="button" class="button line-link is-link" data-enquire="brazil" aria-haspopup="dialog" data-pack="audit"><span>Ask about the audit</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
  </article><article class="tariff">
- <h3>长期支持</h3>
- <p>每月撰写 3 至 5 篇葡语产品文案，跟踪竞品价格，提示税务与认证变化，并安排一次月度策略会议。</p>
- <div><strong>¥6,800</strong><span>每月 · 至少 3 个月</span></div>
- <button type="button" class="button line-link is-link" data-enquire="brazil" aria-haspopup="dialog" data-pack="ongoing"><span>咨询长期合作</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+ <h3>Ongoing support</h3>
+ <p>Three to five Portuguese product descriptions each month, monthly competitor price tracking, alerts on tax and certification changes and a monthly strategy call.</p>
+ <div><strong>¥6,800</strong><span>Monthly · 3-month minimum</span></div>
+ <button type="button" class="button line-link is-link" data-enquire="brazil" aria-haspopup="dialog" data-pack="ongoing"><span>Discuss monthly support</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
  </article><article class="tariff">
- <h3>落地执行</h3>
- <p>寻找巴西经销商和合作伙伴，协助洽谈经销合同，制作本地化营销资料，并提供 90 天的上市支持。具体时间表在方案中确认。</p>
- <div><strong>¥15,000 起</strong><span>按项目报价 · 6 至 8 周</span></div>
- <button type="button" class="button line-link is-link" data-enquire="brazil" aria-haspopup="dialog" data-pack="launch"><span>讨论落地计划</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+ <h3>Launch support</h3>
+ <p>A search for Brazilian distributors and partners, support negotiating distribution contracts, localised marketing materials and 90 days of launch support. We agree on the schedule in the proposal.</p>
+ <div><strong>From ¥15,000</strong><span>By scope · 6–8 weeks</span></div>
+ <button type="button" class="button line-link is-link" data-enquire="brazil" aria-haspopup="dialog" data-pack="launch"><span>Discuss a launch</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
  </article>
  </div></section>
- <section class="questions inset" id="faq"><h2>沟通前的<br><em>常见问题。</em></h2><div class="answers"><details class="response"><summary>第一次沟通收费吗？<span class="expand" aria-hidden="true"></span></summary><div class="response-body">免费。发来产品链接、目标买家和你想解决的一个问题。我们先聊 30 分钟，判断是否需要做市场评估。<button class="line-link" type="button" data-talk aria-haspopup="dialog"><span>联系 Idris</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button></div></details><details class="response"><summary>多久可以收到报告？<span class="expand" aria-hidden="true"></span></summary><div class="response-body">项目启动沟通后 5 天内提供 PDF。长期支持和落地执行另行约定时间。</div></details><details class="response"><summary>评估包含认证吗？<span class="expand" aria-hidden="true"></span></summary><div class="response-body">我会梳理进口关税、商品归类及 ANATEL、INMETRO 等可能涉及的要求。具体适用范围、申报和检测需要由专业机构确认并办理。</div></details><details class="response"><summary>如何付款和开票？<span class="expand" aria-hidden="true"></span></summary><div class="response-body">签署书面合同时确认对公账户和发票安排。支持银行转账、支付宝和微信支付。前 5 家客户的首发优惠是否仍有名额，请先咨询。</div></details><details class="response"><summary>我想在中国找供应商，该去哪里？<span class="expand" aria-hidden="true"></span></summary><div class="response-body">寻找工厂、确认样品、验货或安排商务考察，请查看中国采购服务。<a class="line-link" href="index.html">中国采购<svg aria-hidden="true" class="icon ico-east " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 12h18M13 4.5l7.5 7.5-7.5 7.5"/></svg></a></div></details></div></section>
- <a class="other-side" href="index.html"><img width="1920" height="1080" loading="lazy" decoding="async" class="" src="assets/pearl.webp" alt="">
- <div><h2>在中国<em>采购？</em></h2><p>在广州寻找供应商、核对样品和安排考察。</p></div><span class="round"><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a>
+ <section class="questions inset" id="faq"><h2>Before<br><em>we talk.</em></h2><div class="answers"><details class="response"><summary>Is the first conversation free?<span class="expand" aria-hidden="true"></span></summary><div class="response-body">Yes. Send a product page, your target buyer and one decision you are weighing. I’ll tell you on a free 30-minute call whether the audit makes sense.<button class="line-link" type="button" data-talk aria-haspopup="dialog"><span>Contact Idris</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button></div></details><details class="response"><summary>When will I receive the PDF?<span class="expand" aria-hidden="true"></span></summary><div class="response-body">The audit takes up to five days from the project briefing. Monthly support and launch work have separate terms.</div></details><details class="response"><summary>Does this cover certification?<span class="expand" aria-hidden="true"></span></summary><div class="response-body">I identify questions about import duties, classification and possible approvals such as ANATEL or INMETRO. A qualified specialist must confirm what applies and handle any required filings or testing.</div></details><details class="response"><summary>How do payment and invoicing work?<span class="expand" aria-hidden="true"></span></summary><div class="response-body">We use a written contract and confirm company bank details and invoice (fapiao) arrangements at signing. Payment options include bank transfer, Alipay and WeChat Pay. Ask whether the introductory rate for the first five clients is still available.</div></details><details class="response"><summary>I’m buying from China. Where do I start?<span class="expand" aria-hidden="true"></span></summary><div class="response-body">Use the sourcing desk for factory searches, sample questions, inspections and business visits.<a class="line-link" href="index-en.html">China sourcing<svg aria-hidden="true" class="icon ico-east " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 12h18M13 4.5l7.5 7.5-7.5 7.5"/></svg></a></div></details></div></section>
+ <a class="other-side" href="index-en.html"><img width="1920" height="1080" loading="lazy" decoding="async" class="" src="assets/pearl.webp" alt="">
+ <div><h2>Buying from <em>China?</em></h2><p>Supplier search, sample checks and visits in Guangzhou.</p></div><span class="round"><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></span></a>
  </main>
 <footer id="contact" class="end">
 <div class="end-top inset">
-<div class="closing"><h2>聊聊你的<br><em>巴西计划。</em></h2>
-<p>带上产品链接和最想解决的问题，先免费聊 30 分钟。</p>
-<button type="button" class="button primary" data-enquire="brazil" aria-haspopup="dialog" ><span>预约沟通</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button></div>
+<div class="closing"><h2>Let’s talk<br><em>about Brazil.</em></h2>
+<p>Bring a product link and your main question to a free 30-minute call.</p>
+<button type="button" class="button primary" data-enquire="brazil" aria-haspopup="dialog" ><span>Plan a call</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button></div>
 <div class="contact-block"><div class="channels ">
 <a href="https://wa.me/33766312130" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon ico-chat " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21.8 10.5C21.8 5.7 17 3 12 3S2.2 6.5 2.2 11.5a8 8 0 0 0 3 6.2l-.7 4 4.8-2.4C15.5 20.6 21.8 17 21.8 10.5Z"/><path d="M8 11.5h.1M12 11.5h.1M16 11.5h.1" stroke-width="2.7"/></svg><span>WhatsApp<small>+33 7 66 31 21 30</small></span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
-<a href="mailto:baoyidi10@gmail.com"><svg aria-hidden="true" class="icon ico-mail " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="4.5" width="20" height="15" rx="2.2"/><path d="m3 6.5 9 7 9-7"/></svg><span>电子邮件<small>baoyidi10@gmail.com</small></span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
-<button type="button" data-wechat aria-haspopup="dialog"><svg aria-hidden="true" class="icon ico-wechat " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 15 4.5 17l.8-3.4A6 6 0 0 1 2 8.5c0-3.3 3.3-6 7.5-6 3.5 0 6.5 2.1 7 5"/><path d="M20.1 18.5c1.4-1 2.4-2.4 2.4-4.2 0-3-3-5.5-6.7-5.5s-6.6 2.5-6.6 5.5c0 3.6 3.3 6 8 5.6l3.5 1.7Z"/><path stroke-width="2.3" d="M7 7.8h.1m4.1 0h.1m2.3 5.5h.1m4.1 0h.1"/></svg><span>微信<small>idris_b</small></span><svg aria-hidden="true" class="icon ico-plus " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v18M3 12h18"/></svg></button>
-</div><noscript><p>微信 · idris_b</p><img loading="lazy" width="180" height="180" alt="WeChat · idris_b" src="assets/wechat.svg"></noscript></div>
+<a href="mailto:baoyidi10@gmail.com"><svg aria-hidden="true" class="icon ico-mail " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="4.5" width="20" height="15" rx="2.2"/><path d="m3 6.5 9 7 9-7"/></svg><span>Email<small>baoyidi10@gmail.com</small></span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+<button type="button" data-wechat aria-haspopup="dialog"><svg aria-hidden="true" class="icon ico-wechat " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 15 4.5 17l.8-3.4A6 6 0 0 1 2 8.5c0-3.3 3.3-6 7.5-6 3.5 0 6.5 2.1 7 5"/><path d="M20.1 18.5c1.4-1 2.4-2.4 2.4-4.2 0-3-3-5.5-6.7-5.5s-6.6 2.5-6.6 5.5c0 3.6 3.3 6 8 5.6l3.5 1.7Z"/><path stroke-width="2.3" d="M7 7.8h.1m4.1 0h.1m2.3 5.5h.1m4.1 0h.1"/></svg><span>WeChat<small>idris_b</small></span><svg aria-hidden="true" class="icon ico-plus " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v18M3 12h18"/></svg></button>
+</div><noscript><p>WeChat · idris_b</p><img loading="lazy" width="180" height="180" alt="WeChat · idris_b" src="assets/wechat.svg"></noscript></div>
 </div>
 <div class="inset end-bottom" id="sign-off">
-<nav class="end-links" aria-label="更多链接"><a href="#how">服务流程</a><a href="#about">关于我</a><a href="#pricing">服务费用</a><a href="#faq">常见问题</a><a href="index.html">中国采购</a></nav>
+<nav class="end-links" aria-label="More links"><a href="#how">The audit</a><a href="#about">Meet Idris</a><a href="#pricing">Fees</a><a href="#faq">Questions</a><a href="index-en.html">China sourcing</a></nav>
 <div class="rivers">
  <div class="two-shores" aria-hidden="true">
  <div class="orb" data-sky="Asia/Shanghai"></div><div class="orb" data-sky="America/Sao_Paulo"></div>
@@ -192,77 +212,77 @@ mark{background:transparent;color:inherit}
  <span class="passing"></span>
  </div>
  <button type="button" data-clock="America/Sao_Paulo" class="city-pair" aria-haspopup="dialog">
- <span>广州 <time data-zone="Asia/Shanghai" data-minute>UTC+8</time></span>
- <span><span>换算时差</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
- <span>圣保罗 <time data-zone="America/Sao_Paulo" data-minute>UTC−3</time></span>
+ <span>Guangzhou <time data-zone="Asia/Shanghai" data-minute>UTC+8</time></span>
+ <span><span>Compare time zones</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
+ <span>São Paulo <time data-zone="America/Sao_Paulo" data-minute>UTC−3</time></span>
  </button>
 </div>
-<div class="signature"><a class="wordmark" href="#top" aria-label="PONTE · 回到顶部"><span aria-hidden="true" class="brand-mark"><img src="ponte-mark.png" width="1080" height="1920" alt=""></span></a>
-<a class="round back-top" href="#top" aria-label="回到顶部"><svg aria-hidden="true" class="icon ico-up " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 22V2m-7.5 7.5L12 2l7.5 7.5"/></svg></a></div>
-<div class="end-colophon"><span>© 2026 PONTE 桥</span><span class="languages"><a data-language="en" href="brazil-audit-en.html" lang="en" hreflang="en" >English</a><a data-language="pt" href="brazil-audit-pt.html" lang="pt-BR" hreflang="pt-BR" >Português</a><a data-language="zh" href="brazil-audit.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体中文<svg aria-hidden="true" class="icon ico-tick " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4 12 5 5L20 5"/></svg></a></span><button data-credits aria-haspopup="dialog">影像来源</button></div>
+<div class="signature"><a class="wordmark" href="#top" aria-label="PONTE · Back to top"><span aria-hidden="true" class="brand-mark"><img src="ponte-mark.png" width="1080" height="1920" alt=""></span></a>
+<a class="round back-top" href="#top" aria-label="Back to top"><svg aria-hidden="true" class="icon ico-up " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 22V2m-7.5 7.5L12 2l7.5 7.5"/></svg></a></div>
+<div class="end-colophon"><span>© 2026 PONTE 桥</span><span class="languages"><a data-language="en" href="brazil-audit-en.html" lang="en" hreflang="en" aria-current="page">English<svg aria-hidden="true" class="icon ico-tick " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4 12 5 5L20 5"/></svg></a><a data-language="pt" href="brazil-audit-pt.html" lang="pt-BR" hreflang="pt-BR" >Português</a><a data-language="zh" href="brazil-audit-zh.html" lang="zh-CN" hreflang="zh-CN" >简体中文</a></span><button data-credits aria-haspopup="dialog">Film & credits</button></div>
 </div>
 </footer>
 <dialog class="overlay side clock-desk" id="hours" aria-labelledby="clock-label">
- <div class="cap"><h2 id="clock-label">时差换算</h2><button class="round" data-close aria-label="关闭"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
+ <div class="cap"><h2 id="clock-label">Compare time zones</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
  <div class="time-plate">
  <img width="1680" height="946" loading="lazy" decoding="async" class="day-hour" src="assets/daytime.webp" alt="">
  <img width="1920" height="1080" loading="lazy" decoding="async" class="night-hour" src="assets/pearl.webp" alt="">
- <div class="time-label"><span>广州 · UTC+8</span><output for="time-slider clock-day">09:00</output></div>
+ <div class="time-label"><span>Guangzhou · UTC+8</span><output for="time-slider clock-day">09:00</output></div>
  </div>
  <div class="clock-body">
  <div class="time-picker">
-  <label for="time-slider">广州时间</label>
-  <button type="button" data-now>现在</button>
+  <label for="time-slider">Time in Guangzhou</label>
+  <button type="button" data-now>Now</button>
  </div>
  <input id="time-slider" type="range" min="0" max="1425" step="15" value="540">
  <div class="axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
  <div class="day-options">
-  <label for="clock-day">广州日期</label>
+  <label for="clock-day">Date in Guangzhou</label>
   <input type="date" id="clock-day" required>
-  <label for="clock-zone">对比城市</label>
+  <label for="clock-zone">Compare with</label>
   <div class="zone-wrap"><select id="clock-zone"></select><svg aria-hidden="true" class="icon ico-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4.5 8.5 7.5 7 7.5-7"/></svg></div>
  </div>
  <div class="date-offset" aria-live="polite">
  <span class="other-day"></span><strong class="other-hour"></strong>
  </div>
  <div class="time-actions">
- <button type="button" class="button ink" data-copy-time>复制两个时间<svg aria-hidden="true" class="icon ico-copy " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.2"/><path d="M5.5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.5"/></svg></button>
- <button class="line-link" type="button" data-talk aria-haspopup="dialog"><span>联系 Idris</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
+ <button type="button" class="button ink" data-copy-time>Copy both times<svg aria-hidden="true" class="icon ico-copy " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.2"/><path d="M5.5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.5"/></svg></button>
+ <button class="line-link" type="button" data-talk aria-haspopup="dialog"><span>Talk to Idris</span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></button>
  </div>
  <p class="clock-message fine" role="status"></p>
- <p class="fine">可将两个时间发给 Idris，直接确认是否方便通话。</p>
+ <p class="fine">Use these times to suggest a call. Check availability directly with Idris.</p>
  </div>
  </dialog>
 <dialog class="overlay side contact-panel" id="direct" aria-labelledby="direct-title">
-<div class="cap"><span>直接联系</span><button class="round" data-close aria-label="关闭"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
-<div class="side-body"><div class="mini-bio"><img width="80" height="80" loading="lazy" src="idris.jpg" alt=""><div><h2 id="direct-title">Idris Boudart</h2><span>中国广州 · <time data-zone="Asia/Shanghai">UTC+8</time></span></div></div>
-<p>可以直接发照片或链接给我。中文、葡萄牙语、英语和法语都可以。</p>
+<div class="cap"><span>Direct contact</span><button class="round" data-close aria-label="Close"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
+<div class="side-body"><div class="mini-bio"><img width="80" height="80" loading="lazy" src="idris.jpg" alt=""><div><h2 id="direct-title">Idris Boudart</h2><span>Guangzhou, China · <time data-zone="Asia/Shanghai">UTC+8</time></span></div></div>
+<p>Send a photo or link in the app you prefer. I speak Portuguese, Mandarin, English and French.</p>
 <div class="channels ">
 <a href="https://wa.me/33766312130" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon ico-chat " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21.8 10.5C21.8 5.7 17 3 12 3S2.2 6.5 2.2 11.5a8 8 0 0 0 3 6.2l-.7 4 4.8-2.4C15.5 20.6 21.8 17 21.8 10.5Z"/><path d="M8 11.5h.1M12 11.5h.1M16 11.5h.1" stroke-width="2.7"/></svg><span>WhatsApp<small>+33 7 66 31 21 30</small></span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
-<a href="mailto:baoyidi10@gmail.com"><svg aria-hidden="true" class="icon ico-mail " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="4.5" width="20" height="15" rx="2.2"/><path d="m3 6.5 9 7 9-7"/></svg><span>电子邮件<small>baoyidi10@gmail.com</small></span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
-<button type="button" data-wechat aria-haspopup="dialog"><svg aria-hidden="true" class="icon ico-wechat " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 15 4.5 17l.8-3.4A6 6 0 0 1 2 8.5c0-3.3 3.3-6 7.5-6 3.5 0 6.5 2.1 7 5"/><path d="M20.1 18.5c1.4-1 2.4-2.4 2.4-4.2 0-3-3-5.5-6.7-5.5s-6.6 2.5-6.6 5.5c0 3.6 3.3 6 8 5.6l3.5 1.7Z"/><path stroke-width="2.3" d="M7 7.8h.1m4.1 0h.1m2.3 5.5h.1m4.1 0h.1"/></svg><span>微信<small>idris_b</small></span><svg aria-hidden="true" class="icon ico-plus " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v18M3 12h18"/></svg></button>
+<a href="mailto:baoyidi10@gmail.com"><svg aria-hidden="true" class="icon ico-mail " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="4.5" width="20" height="15" rx="2.2"/><path d="m3 6.5 9 7 9-7"/></svg><span>Email<small>baoyidi10@gmail.com</small></span><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+<button type="button" data-wechat aria-haspopup="dialog"><svg aria-hidden="true" class="icon ico-wechat " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 15 4.5 17l.8-3.4A6 6 0 0 1 2 8.5c0-3.3 3.3-6 7.5-6 3.5 0 6.5 2.1 7 5"/><path d="M20.1 18.5c1.4-1 2.4-2.4 2.4-4.2 0-3-3-5.5-6.7-5.5s-6.6 2.5-6.6 5.5c0 3.6 3.3 6 8 5.6l3.5 1.7Z"/><path stroke-width="2.3" d="M7 7.8h.1m4.1 0h.1m2.3 5.5h.1m4.1 0h.1"/></svg><span>WeChat<small>idris_b</small></span><svg aria-hidden="true" class="icon ico-plus " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v18M3 12h18"/></svg></button>
 </div>
-<p class="aside-note">点击联系方式不会自动发送消息。请自行选择要分享的内容。</p>
+<p class="aside-note">Opening a contact method sends nothing. You decide what to share.</p>
 </div></dialog>
 <dialog id="wechat" class="overlay paper-modal" aria-labelledby="qr-title">
-<div class="cap"><h2 id="qr-title">添加 Idris 的微信</h2><button class="round" data-close aria-label="关闭"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
-<div class="qr-body"><img src="assets/wechat.svg" width="282" height="282" fetchpriority="low" alt="Idris Boudart 的微信二维码"><p>扫码或搜索微信号 <b>idris_b</b></p>
-<button type="button" class="line-link" data-copy-value="idris_b">复制微信号<svg aria-hidden="true" class="icon ico-copy " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.2"/><path d="M5.5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.5"/></svg></button><span class="status" role="status"></span></div></dialog>
+<div class="cap"><h2 id="qr-title">Add Idris on WeChat</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
+<div class="qr-body"><img src="assets/wechat.svg" width="282" height="282" fetchpriority="low" alt="WeChat QR code for Idris Boudart"><p>Scan the code or search for <b>idris_b</b></p>
+<button type="button" class="line-link" data-copy-value="idris_b">Copy WeChat ID<svg aria-hidden="true" class="icon ico-copy " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.2"/><path d="M5.5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.5"/></svg></button><span class="status" role="status"></span></div></dialog>
 <dialog id="credits" class="overlay side" aria-labelledby="credits-title">
-<div class="cap"><h2 id="credits-title">影像来源</h2><button class="round" data-close aria-label="关闭"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
+<div class="cap"><h2 id="credits-title">Film & credits</h2><button class="round" data-close aria-label="Close"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
 <div class="side-body credits-body">
-<p>广州展会影像和个人照片由 PONTE 提供。刺绣布章为原创数字插图，用于说明如何提问，未采用实际验货数据。</p>
-<p>城市影像经剪辑，使用依据为 <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.</p>
+<p>Guangzhou exhibition footage and portrait from PONTE. The embroidered patch is an original digital illustration. It shows how to frame a question, with no supplier result implied.</p>
+<p>City footage edited for this site under the <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>.</p>
 <ul>
 <li><a href="https://www.pexels.com/video/night-skyline-of-guangzhou-featuring-canton-tower-38802527/" target="_blank" rel="noopener noreferrer">Guangzhou · LayG Traveller</a></li>
 <li><a href="https://www.pexels.com/video/scenic-evening-view-of-guangzhou-bridge-39058469/" target="_blank" rel="noopener noreferrer">Pearl River · LayG Traveller</a></li>
 <li><a href="https://www.pexels.com/video/aerial-view-of-guangzhou-skyline-with-canton-tower-34058573/" target="_blank" rel="noopener noreferrer">Canton Tower · Slava Kol</a></li>
 <li><a href="https://www.pexels.com/video/iconic-octavio-frias-de-oliveira-bridge-in-sao-paulo-29945134/" target="_blank" rel="noopener noreferrer">São Paulo · fabianoshow4</a></li>
 </ul>
-<p>字体 · Hanken Grotesk, Newsreader, Onest, Noto Serif SC.</p>
+<p>Type · Hanken Grotesk, Newsreader, Onest, Noto Serif SC.</p>
 </div></dialog>
 <template id="brief-icons"><svg aria-hidden="true" class="icon ico-ne " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20 20 4M5 4h15v15"/></svg><svg aria-hidden="true" class="icon ico-east " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 12h18M13 4.5l7.5 7.5-7.5 7.5"/></svg><svg aria-hidden="true" class="icon ico-back " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 12H3.5M11 4.5 3.5 12l7.5 7.5"/></svg><svg aria-hidden="true" class="icon ico-copy " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.2"/><path d="M5.5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.5"/></svg><svg aria-hidden="true" class="icon ico-save " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg><svg aria-hidden="true" class="icon ico-pen " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13 6l5 5"/></svg><svg aria-hidden="true" class="icon ico-plus " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v18M3 12h18"/></svg><svg aria-hidden="true" class="icon ico-down " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4.5 8.5 7.5 7 7.5-7"/></svg><svg aria-hidden="true" class="icon ico-wechat " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M8 15 4.5 17l.8-3.4A6 6 0 0 1 2 8.5c0-3.3 3.3-6 7.5-6 3.5 0 6.5 2.1 7 5"/><path d="M20.1 18.5c1.4-1 2.4-2.4 2.4-4.2 0-3-3-5.5-6.7-5.5s-6.6 2.5-6.6 5.5c0 3.6 3.3 6 8 5.6l3.5 1.7Z"/><path stroke-width="2.3" d="M7 7.8h.1m4.1 0h.1m2.3 5.5h.1m4.1 0h.1"/></svg><svg aria-hidden="true" class="icon ico-tick " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m4 12 5 5L20 5"/></svg></template>
 <dialog id="ponte-enquiry" class="overlay sheet" aria-labelledby="brief-type">
-<div class="cap"><strong id="brief-type">巴西市场咨询</strong><span class="brief-step"></span><button class="round" data-close aria-label="关闭并清除草稿"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
+<div class="cap"><strong id="brief-type">Brazil enquiry</strong><span class="brief-step"></span><button class="round" data-close aria-label="Close and clear draft"><svg aria-hidden="true" class="icon ico-close " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 4l16 16M4 20 20 4"/></svg></button></div>
 <div class="brief-body"></div></dialog>
 </body></html>
